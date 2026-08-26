@@ -1,0 +1,4 @@
+interface:
+  display_name: "Office Template Editor"
+  short_description: "Edit Office templates while preserving layout and formatting."
+  default_prompt: "Edit this Office template using the smallest possible change, preserving the original layout, styles, formulas, and structure."
