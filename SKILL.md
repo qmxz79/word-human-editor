@@ -32,7 +32,9 @@ easier.
    merged regions, dimensions, and target formatting.
 3. Create an operations JSON file when there are multiple edits.
 4. Copy the template to a new output path and apply the smallest possible edit.
-5. Validate the output structure. For DOCX use `scripts/validate-docx-tables.py`;
+5. Validate the output structure and formatting invariants. For DOCX use both
+   `scripts/validate-docx-tables.py` (table framework & geometry) and
+   `scripts/validate-docx-formatting.py` (paragraph alignments, spacing, fonts, margins);
    for XLSX/XLSM and PPTX use `scripts/validate-office-structure.py`.
 6. For PPTX and visually important XLSX/DOCX files, render or open the output and
    inspect the affected pages/slides/sheets for overflow, clipping, or layout drift.
@@ -189,7 +191,11 @@ will be run immediately after.
 Validate only:
 
 ```powershell
+# Table structure & geometry check
 python .\scripts\validate-docx-tables.py C:\path\input.docx C:\path\edited.docx --report C:\path\report.json
+
+# Formatting invariant check (fonts, sizes, alignment, margins)
+python .\scripts\validate-docx-formatting.py C:\path\input.docx C:\path\edited.docx --report C:\path\format-report.json
 ```
 
 ## Guardrails
